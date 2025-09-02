@@ -1,0 +1,43 @@
+# Variáveis do ambiente. O REST Client usará isso para todas as requisições abaixo.
+@baseUrl = http://localhost:3000
+
+###
+# (GET) Buscar todos os produtos
+# Um simples GET para a rota de produtos.
+GET {{baseUrl}}/products
+Content-Type: application/json
+
+###
+# (GET) Buscar um produto por ID
+# Altere o número '1' para o ID que desejar.
+GET {{baseUrl}}/products/1
+Content-Type: application/json
+
+###
+# (POST) Criar um novo produto
+# Note como o corpo do JSON é escrito de forma natural abaixo do header.
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+    "name": "Teclado Mecânico RGB",
+    "slug": "teclado-mecanico-rgb",
+    "basePrice": 350.00,
+    "shortDescription": "Teclado com switches blue e iluminação RGB."
+}
+
+###
+# (PATCH) Atualizar um produto existente
+# Vamos atualizar o preço do produto com ID = 1 (iPhone 15 Pro do nosso init.sql)
+PATCH {{baseUrl}}/products/1
+Content-Type: application/json
+
+{
+    "basePrice": 1250.00,
+    "promotionalPrice": 1150.00
+}
+
+###
+# (DELETE) Deletar um produto
+# Altere o número para o ID do produto que você criou e quer deletar.
+DELETE {{baseUrl}}/products/4
